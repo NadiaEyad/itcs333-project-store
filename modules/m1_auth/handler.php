@@ -144,3 +144,4 @@ if($rest == '/me' && $_SERVER["REQUEST_METHOD"] == 'GET'){
 }
 
 send_error(501, 'NOT_IMPLEMENTED', ['module' => 'm1_auth', 'rest' => $rest]);
+?>
