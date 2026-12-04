@@ -84,7 +84,9 @@ if($rest == '/login' && $_SERVER["REQUEST_METHOD"] == 'POST'){
         exit;
     }
 
-    session_start();
+    if(session_status() !== PHP_SESSION_ACTIVE){
+        session_start();
+    }
     session_regenerate_id(true);
 
     $_SESSION['user_id'] = (int) $user['id'];
@@ -106,7 +108,9 @@ if($rest == '/login' && $_SERVER["REQUEST_METHOD"] == 'POST'){
 
 //logout
 if($rest == '/logout' && $_SERVER["REQUEST_METHOD"] == 'POST'){
-    session_start();
+    if(session_status() !== PHP_SESSION_ACTIVE){
+        session_start();
+    }
     $_SESSION = [];
     session_destroy();
 
@@ -120,7 +124,9 @@ if($rest == '/logout' && $_SERVER["REQUEST_METHOD"] == 'POST'){
 
 //me
 if($rest == '/me' && $_SERVER["REQUEST_METHOD"] == 'GET'){
-    session_start();
+    if(session_status() !== PHP_SESSION_ACTIVE){
+        session_start();
+    }
 
     if(!isset($_SESSION['user_id'])){
         http_response_code(401);

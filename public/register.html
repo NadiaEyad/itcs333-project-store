@@ -7,9 +7,32 @@
     <title>Register</title>
 
     <style>
+        body{
+            font-family: Arial, sans-serif;
+        }
+
+        label, input{
+            margin-bottom: 10px;
+        }
+
+        button{
+            padding: 5px 10px;
+        }
 
         #error{
             display: none;
+            padding: 10px;
+            color: #900;
+        }
+
+        #message.success {
+            color: green;
+            padding: 10px;
+        }
+
+        #message.error {
+            color: #900;
+            padding: 10px;
         }
 
     </style>
@@ -22,15 +45,19 @@
 
     <h1>Register</h1>
 
-    <div id="error-banner"></div>
-    <p id="message"></p>
+    <div id="error"></div>
+    <h3 id="message"></h3>
 
     <form id="register_form">
         <label for="register_username">Username:</label>
-        <input type="text" id="register_username" name="register_username" required>
+        <input type="text" id="username" name="username" required>
+
+        <br>
 
         <label for="register_password">Password:</label>
-        <input type="password" id="register_password" name="register_password" required>
+        <input type="password" id="password" name="password" required>
+
+        <br>
 
         <button type="submit">Register</button>
     </form>
