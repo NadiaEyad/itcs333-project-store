@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register</title>
+
+    <style>
+
+        #error{
+            display: none;
+        }
+
+    </style>
+
+    <script src="app.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Register</h1>
+
+    <div id="error-banner"></div>
+    <p id="message"></p>
+
+    <form id="register_form">
+        <label for="register_username">Username:</label>
+        <input type="text" id="register_username" name="register_username" required>
+
+        <label for="register_password">Password:</label>
+        <input type="password" id="register_password" name="register_password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+    
+</body>
+
+</html>

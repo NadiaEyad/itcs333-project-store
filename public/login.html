@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in</title>
+
+    <style>
+
+        #error{
+            display: none;
+        }
+
+    </style>
+
+    <script src="app.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Log in</h1>
+
+    <div id="error-banner"></div>
+    <p id="message"></p>
+
+    <form id="login_form">
+        <label for="login_username">Username:</label>
+        <input type="text" id="login_username" name="login_username" required>
+
+        <label for="login_password">Password:</label>
+        <input type="password" id="login_password" name="login_password" required>
+
+        <button type="submit">Log in</button>
+    </form>
+
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+    
+</body>
+
+</html>
