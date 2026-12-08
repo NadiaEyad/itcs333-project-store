@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Cart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6f8;
+            margin: 0;
+            color: #222;
+        }
+
+        header {
+            background: #1a4f8a;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 120px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #1a4f8a;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .remove {
+            background: #d9534f;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .item-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        #message {
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            color: #777;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 12px;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Campus Marketplace</h2>
+    <p>Shopping Cart</p>
+</header>
+
+<main>
+
+    <div id="message" role="alert"></div>
+
+    <section class="section">
+        <h3>Add Product</h3>
+
+        <form id="add-form">
+            <input
+                type="number"
+                id="product-id"
+                placeholder="Product ID"
+                min="1"
+                step="1"
+                required
+            >
+
+            <input
+                type="number"
+                id="product-qty"
+                placeholder="Quantity"
+                min="1"
+                step="1"
+                value="1"
+                required
+            >
+
+            <button type="submit">Add to Cart</button>
+        </form>
+    </section>
+
+    <section class="section">
+        <h3>My Cart</h3>
+
+        <div id="cart-items">
+            <p class="empty">Loading cart...</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="total">
+            Total: $<span id="cart-total">0.00</span>
+        </div>
+
+        <button id="refresh-cart" type="button">
+            Refresh Cart
+        </button>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
