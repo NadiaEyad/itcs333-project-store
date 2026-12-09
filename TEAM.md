@@ -7,7 +7,7 @@
 | 202404478 |  | m2_catalog |
 | 20XXXXXX |  | m3_cart |
 | 20XXXXXX |  | m4_orders |
-| 20XXXXXX |  | m5_admin |
+| 202305090 |Reem AbdulWahid Alamri  | m5_admin |
 
 ## Weekly contribution log (optional)
 | Week | Student | What I did (module, files, PRs) |
@@ -15,5 +15,5 @@
 | 4 |  |  |
 | 6 |  |  |
 | 10 |  |  |
-| 13 |  |  |
+| 13 | Reem AbdulWahid Alamri | m5_admin: handler.php (product CRUD, sales report, admin_log) + public/m5_admin/index.html. PRs #5, #6 |
 
