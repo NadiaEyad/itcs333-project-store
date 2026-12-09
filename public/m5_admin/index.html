@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Campus Marketplace</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; }
+    section { margin-bottom: 32px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    input { padding: 6px; margin: 4px 8px 4px 0; }
+    button { padding: 6px 12px; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #eef4fb; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Panel</h1>
+    <a href="../index.html">Back to store</a>
+  </header>
+
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <section>
+      <h2 id="form-title">Add Product</h2>
+      <form id="product-form">
+        <input type="number" id="category_id" placeholder="Category ID" required>
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="number" id="price" placeholder="Price" step="0.01" min="0" required>
+        <input type="number" id="stock" placeholder="Stock" min="0" required>
+        <button type="submit" id="save-button">Add</button>
+        <button type="button" id="cancel-button" hidden>Cancel</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Products</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Category</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="product-rows"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Sales Report</h2>
+      <table>
+        <thead>
+          <tr><th>Order</th><th>User</th><th>Total</th><th>Date</th></tr>
+        </thead>
+        <tbody id="sales-rows"></tbody>
+      </table>
+      <h3>Total revenue: $<span id="revenue">0.00</span></h3>
+    </section>
+  </main>
+
+  <script src="../app.js"></script>
+  <script>
+    let products = [];
+    let editingId = null;
+
+    async function loadProductList() {
+      const res = await apiFetch('../api/catalog/products');
+      if (!res) return;
+      if (!res.ok) {
+        showBanner('Unable to load products (' + res.status + ').');
+        return;
+      }
+      const body = await res.json();
+      products = body.data || [];
+
+      const rows = document.getElementById('product-rows');
+      rows.innerHTML = products.map(function (p) {
+        return '<tr>' +
+          '<td>' + p.id + '</td>' +
+          '<td>' + p.category_id + '</td>' +
+          '<td>' + escapeHtml(p.name) + '</td>' +
+          '<td>$' + Number(p.price).toFixed(2) + '</td>' +
+          '<td>' + p.stock + '</td>' +
+          '<td>' +
+            '<button onclick="editProduct(' + p.id + ')">Edit</button> ' +
+            '<button onclick="deleteProduct(' + p.id + ')">Delete</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    async function loadSales() {
+      const res = await apiFetch('../api/admin/reports/sales');
+      if (!res) return;
+      if (res.status === 401 || res.status === 403) {
+        showBanner('Please log in as admin first.');
+        return;
+      }
+      if (!res.ok) {
+        showBanner('Unable to load sales report (' + res.status + ').');
+        return;
+      }
+      const body = await res.json();
+
+      const rows = document.getElementById('sales-rows');
+      rows.innerHTML = body.data.map(function (s) {
+        return '<tr>' +
+          '<td>' + s.order_id + '</td>' +
+          '<td>' + s.user_id + '</td>' +
+          '<td>$' + Number(s.total).toFixed(2) + '</td>' +
+          '<td>' + escapeHtml(s.created_at) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      document.getElementById('revenue').textContent = Number(body.revenue).toFixed(2);
+    }
+
+    async function saveProduct(event) {
+      event.preventDefault();
+      hideBanner();
+
+      const data = {
+        category_id: Number(document.getElementById('category_id').value),
+        name: document.getElementById('name').value,
+        price: Number(document.getElementById('price').value),
+        stock: Number(document.getElementById('stock').value)
+      };
+
+      let path = '../api/admin/products';
+      let method = 'POST';
+      if (editingId !== null) {
+        path = path + '/' + editingId;
+        method = 'PUT';
+      }
+
+      const res = await apiFetch(path, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res) return;
+
+      if (res.status === 401 || res.status === 403) {
+        showBanner('Please log in as admin first.');
+        return;
+      }
+      if (res.status === 422) {
+        const err = await res.json();
+        showBanner('Please check these fields: ' + Object.keys(err.fields).join(', '));
+        return;
+      }
+      if (!res.ok) {
+        showBanner('Something went wrong (' + res.status + ').');
+        return;
+      }
+
+      resetForm();
+      loadProductList();
+    }
+
+    function editProduct(id) {
+      const p = products.find(function (item) { return item.id === id; });
+      if (!p) return;
+
+      editingId = id;
+      document.getElementById('category_id').value = p.category_id;
+      document.getElementById('name').value = p.name;
+      document.getElementById('price').value = p.price;
+      document.getElementById('stock').value = p.stock;
+      document.getElementById('form-title').textContent = 'Edit Product #' + id;
+      document.getElementById('save-button').textContent = 'Save';
+      document.getElementById('cancel-button').hidden = false;
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Delete product #' + id + '?')) return;
+      hideBanner();
+
+      const res = await apiFetch('../api/admin/products/' + id, { method: 'DELETE' });
+      if (!res) return;
+
+      if (res.status === 401 || res.status === 403) {
+        showBanner('Please log in as admin first.');
+        return;
+      }
+      if (!res.ok) {
+        showBanner('Unable to delete (' + res.status + ').');
+        return;
+      }
+      loadProductList();
+    }
+
+    function resetForm() {
+      editingId = null;
+      document.getElementById('product-form').reset();
+      document.getElementById('form-title').textContent = 'Add Product';
+      document.getElementById('save-button').textContent = 'Add';
+      document.getElementById('cancel-button').hidden = true;
+    }
+
+    document.getElementById('product-form').addEventListener('submit', saveProduct);
+    document.getElementById('cancel-button').addEventListener('click', resetForm);
+    loadProductList();
+    loadSales();
+  </script>
+</body>
+</html>
