@@ -5,7 +5,7 @@
 |---|---|---|
 | 20XXXXXX |  | m1_auth |
 | 20XXXXXX |  | m2_catalog |
-| 20XXXXXX |  | m3_cart |
+| 202408020 | Hend Mansoor Al-Amari | m3_cart |
 | 20XXXXXX |  | m4_orders |
 | 20XXXXXX |  | m5_admin |
 
@@ -14,6 +14,6 @@
 |---|---|---|
 | 4 |  |  |
 | 6 |  |  |
-| 10 |  |  |
+| 10 | Hend Mansoor Al-Amari | M3 Cart – Created frontend (HTML and JavaScript), public/m3_cart/, merged PR #4 |
 | 13 |  |  |
 
