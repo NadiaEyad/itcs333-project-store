@@ -45,9 +45,41 @@ async function loadProducts() {
 
   const body = await res.json();
   if (!body.data) return;
-  list.innerHTML = body.data.map((p) =>
-    `<div class="card"><h3>${escapeHtml(p.name)}</h3><p>$${Number(p.price).toFixed(2)}</p></div>`
-  ).join('');
+ list.innerHTML = body.data.map((p) =>
+  `<div class="card">
+    <h3>${escapeHtml(p.name)}</h3>
+    <p>$${Number(p.price).toFixed(2)}</p>
+    <button onclick="addProductToCart(${Number(p.id)})">
+      Add to Cart
+    </button>
+  </div>`
+).join('');}
+
+
+async function addProductToCart(productId) {
+  try {
+    const response = await fetch('/api/cart', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        product_id: productId,
+        qty: 1
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Failed to add product');
+    }
+
+    alert('Product added successfully!');
+
+  } catch (error) {
+    alert(error.message);
+  }
 }
 
 function escapeHtml(s) {

@@ -154,10 +154,38 @@ async function removeCart(id) {
     }
 }
 
+
+// Checkout and create order
+async function checkout() {
+    try {
+        const response = await fetch('/api/orders', {
+            method: 'POST'
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Checkout failed');
+        }
+
+        showMessage(
+            `Order #${result.id} created successfully!`
+        );
+
+        await loadCart();
+
+    } catch (error) {
+        showMessage(error.message, true);
+    }
+}
+
 // Button events
 document.getElementById('add-form').addEventListener('submit', addToCart);
 
 document.getElementById('refresh-cart').addEventListener('click', loadCart);
+
+document.getElementById('checkout-button')
+    .addEventListener('click', checkout);
 
 // Load cart when page opens
 loadCart();
