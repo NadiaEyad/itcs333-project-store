@@ -7,34 +7,78 @@
     <title>Log in</title>
 
     <style>
-        body{
+        body {
             font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            color: #222;
         }
-
-        label, input{
+    
+        h1 {
+            color: #1a4f8a;
+        }
+    
+        form {
+            max-width: 360px;
+            padding: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+    
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+    
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px;
             margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
         }
-
-        button{
-            padding: 5px 10px;
+    
+        button {
+            padding: 8px 14px;
+            color: white;
+            background-color: #1a4f8a;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
         }
-
-         #error{
+    
+        button:hover {
+            background-color: #123a66;
+        }
+    
+        #error-banner {
             display: none;
-            padding: 10px;
-            color: #900;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            color: #b71c1c;
+            background-color: #fdecea;
+            border: 1px solid #f5c6c0;
+            border-radius: 4px;
         }
-
+    
+        #error-banner:not(:empty) {
+            display: block;
+        }
+    
         #message.success {
             color: green;
-            padding: 10px;
+            padding: 10px 0;
         }
-
+    
         #message.error {
             color: #900;
-            padding: 10px;
+            padding: 10px 0;
         }
-
+    
+        a {
+            color: #1a4f8a;
+        }
     </style>
 
     <script src="app.js" defer></script>

@@ -1,21 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Marketplace</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
-    #current-user { color: #1a4f8a; background: #eef4fb; border-radius: 999px; padding: 8px 12px; font-weight: 600;}
-    #logout-button { margin-top: 12px;}
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    header {
+      padding: 16px 24px;
+      border-bottom: 2px solid #1a4f8a;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .error-banner {
+      background: #fdecea;
+      color: #b71c1c;
+      border: 1px solid #f5c6c0;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+      display: none;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    #current-user {
+      display: inline-block;
+      padding: 8px 12px;
+      color: #1a4f8a;
+      background-color: #eef4fb;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    #logout-button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      color: white;
+      background-color: #1a4f8a;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #logout-button:hover {
+      background-color: #123a66;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <h1>Campus Marketplace</h1>
@@ -35,4 +86,5 @@
   <script src="app.js"></script>
   <script src="auth.js"></script>
 </body>
+
 </html>
