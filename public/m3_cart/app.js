@@ -1,5 +1,11 @@
-const API = '/api/cart';
+const CART_PATH = '/m3_cart/';
+const currentPath = window.location.pathname;
+const cartIndex = currentPath.lastIndexOf(CART_PATH);
+const APP_BASE = cartIndex >= 0
+    ? currentPath.slice(0, cartIndex)
+    : '';
 
+const API = `${APP_BASE}/api/cart`;
 // Show messages
 function showMessage(text, isError = false) {
     const message = document.getElementById('message');
@@ -158,7 +164,7 @@ async function removeCart(id) {
 // Checkout and create order
 async function checkout() {
     try {
-        const response = await fetch('/api/orders', {
+        const response = await fetch(`${APP_BASE}/api/orders`, {
             method: 'POST'
         });
 
