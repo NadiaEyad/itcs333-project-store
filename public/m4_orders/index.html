@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; }
+    main { padding: 24px; }
+    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
+      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    #empty-msg { color: #555; }
+  </style>
+  <script src="../app.js" defer></script>
+  <script src="orders.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>My Orders</h1>
+    <a href="../index.html">Back to shop</a>
+  </header>
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <p id="empty-msg" hidden>You have no orders yet.</p>
+    <table id="orders-table" hidden>
+      <thead>
+        <tr><th>Order #</th><th>Date</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody id="orders-body"></tbody>
+    </table>
+    <section id="order-detail" hidden>
+      <h2 id="detail-title"></h2>
+      <table>
+        <thead>
+          <tr><th>Product ID</th><th>Qty</th><th>Unit price</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+      </table>
+      <p id="detail-total"></p>
+    </section>
+  </main>
+</body>
+</html>
