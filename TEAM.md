@@ -4,8 +4,8 @@
 | Student ID | Name | Module(s) owned |
 |---|---|---|
 | 202402056 | Nadia Eyad Abdullatif | m1_auth |
-| 202404478 |  | m2_catalog |
-| 20XXXXXX |  | m3_cart |
+| 202404478 | Mulook Ali Hasan Alsaffar | m2_catalog |
+| 202408020 | Hend Mansoor Al-Amari | m3_cart |
 | 202306373 | Hadil Ahmed Alomari | m4_orders |
 | 202305090 | Reem Abdulwahid Alamri | m5_admin |
 ## Weekly contribution log (optional)
